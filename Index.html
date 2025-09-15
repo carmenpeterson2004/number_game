@@ -1,0 +1,286 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Number Guessing Game&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>:root{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--bg:#0f172a; /* slate-900 */</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--panel:#111827ee; /* gray-900 */</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--text:#e5e7eb; /* gray-200 */</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--muted:#94a3b8; /* slate-400 */</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--accent:#22c55e; /* green-500 */</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--warn:#ef4444; /* red-500 */</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--info:#60a5fa; /* blue-400 */</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--card:#0b122a; /* dark bluish */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>*{box-sizing:border-box}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>html,body{height:100%}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: linear-gradient(135deg, #0b1020 0%, #0f172a 60%, #111827 100%);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color:var(--text); display:grid; place-items:center; padding:24px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.app{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width:min(720px, 100%); background:rgba(17,24,39,.6); backdrop-filter: blur(8px);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border:1px solid rgba(255,255,255,.08); border-radius:18px; padding:24px; box-shadow:0 10px 30px rgba(0,0,0,.3);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>h1{margin:0 0 8px; font-size:28px;}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>p.subtitle{margin:0 0 16px; color:var(--muted)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.row{display:flex; gap:12px; flex-wrap:wrap; align-items:center}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card{background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.06); border-radius:14px; padding:16px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.controls{display:grid; grid-template-columns: 1fr; gap:12px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.controls .row{justify-content:space-between}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>select, input[type="number"], button{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background:#0b122a; color:var(--text); border:1px solid rgba(255,255,255,.12);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius:12px; padding:12px 14px; font-size:16px; outline:none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>select:focus, input[type="number"]:focus, button:focus{ box-shadow:0 0 0 3px rgba(96,165,250,.35); border-color:#60a5fa }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>button{ cursor:pointer; font-weight:600 }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>button.primary{ background:linear-gradient(135deg,#2563eb,#22c55e); border:none }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>button.ghost{ background:transparent }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>button[disabled]{ opacity:.6; cursor:not-allowed }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.status{ display:flex; align-items:center; gap:10px; padding:12px; border-radius:12px; border:1px dashed rgba(255,255,255,.15); background:rgba(255,255,255,.03)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.status.good{ border-color: rgba(34,197,94,.6); background: rgba(34,197,94,.08)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.status.bad{ border-color: rgba(239,68,68,.6); background: rgba(239,68,68,.08)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.status .dot{ width:10px; height:10px; border-radius:50% }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.status.good .dot{ background:var(--accent)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.status.bad .dot{ background:var(--warn)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.status.info .dot{ background:var(--info)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.meta{ color:var(--muted); font-size:14px }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.history{ display:grid; gap:8px; max-height:180px; overflow:auto; padding-right:6px }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.pill{ display:inline-block; padding:6px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.15); background:rgba(255,255,255,.03); font-size:14px }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>footer{ margin-top:16px; color:var(--muted); font-size:13px; text-align:center }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;main class="app" role="application" aria-label="Number Guessing Game"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;header&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h1&gt;🔢 Number Guessing Game&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="subtitle"&gt;Pick a difficulty, then try to guess the secret number. You'll get feedback after each guess.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section class="card controls" aria-labelledby="setup-title"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label for="difficulty"&gt;Difficulty&lt;/label&gt;&lt;br /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;select id="difficulty" aria-describedby="rangeHelp"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="easy"&gt;Easy (1–10)&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="normal" selected&gt;Normal (1–100)&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="hard"&gt;Hard (1–1000)&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span id="rangeHelp" class="pill"&gt;Range: &lt;strong id="rangeLabel"&gt;1 – 100&lt;/strong&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;form id="guessForm" class="row" autocomplete="off"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="flex:1; min-width:220px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label for="guessInput"&gt;Your guess&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input id="guessInput" type="number" inputmode="numeric" required placeholder="Enter a number" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="row" style="gap:8px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="primary" id="guessBtn" type="submit"&gt;Guess&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="ghost" id="hintBtn" type="button" title="Get a warmer/colder hint"&gt;Hint&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="ghost" id="resetBtn" type="button"&gt;Reset&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/form&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="status" class="status info" role="status" aria-live="polite"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="dot" aria-hidden="true"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div id="statusText"&gt;&lt;strong&gt;Game ready.&lt;/strong&gt; Make your first guess!&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="meta" id="metaText"&gt;Attempts: &lt;span id="attempts"&gt;0&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section class="card" aria-labelledby="history-title"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2 id="history-title" style="margin:0 0 8px; font-size:18px"&gt;Guess History&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="history" id="history"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;footer&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>Tip: Press &lt;kbd&gt;Enter&lt;/kbd&gt; to submit your guess. Change difficulty at any time to start a fresh round.</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/footer&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>(function(){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const difficulties = {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>easy: <span class="Apple-converted-space">  </span>{ min:1, max:10 },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>normal: { min:1, max:100 },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>hard: <span class="Apple-converted-space">  </span>{ min:1, max:1000 }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const els = {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>difficulty: document.getElementById('difficulty'),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>rangeLabel: document.getElementById('rangeLabel'),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>input:<span class="Apple-converted-space">      </span>document.getElementById('guessInput'),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>form: <span class="Apple-converted-space">      </span>document.getElementById('guessForm'),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>guessBtn: <span class="Apple-converted-space">  </span>document.getElementById('guessBtn'),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>hintBtn:<span class="Apple-converted-space">    </span>document.getElementById('hintBtn'),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>resetBtn: <span class="Apple-converted-space">  </span>document.getElementById('resetBtn'),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>status: <span class="Apple-converted-space">    </span>document.getElementById('status'),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>statusText: document.getElementById('statusText'),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>metaText: <span class="Apple-converted-space">  </span>document.getElementById('metaText'),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>attempts: <span class="Apple-converted-space">  </span>document.getElementById('attempts'),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>history:<span class="Apple-converted-space">    </span>document.getElementById('history')</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>let state = {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>min: 1,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>max: 100,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>secret: 0,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>attempts: 0,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>lastGuess: null,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>over: false,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function randInt(min, max){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return Math.floor(Math.random() * (max - min + 1)) + min;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function newGame(diffKey){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const d = difficulties[diffKey] || difficulties.normal;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>state.min = d.min; state.max = d.max;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>state.secret = randInt(state.min, state.max);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>state.attempts = 0; state.lastGuess = null; state.over = false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>els.rangeLabel.textContent = `${state.min} – ${state.max}`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>els.input.min = String(state.min);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>els.input.max = String(state.max);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>els.input.value = '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>els.input.disabled = false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>els.guessBtn.disabled = false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>els.hintBtn.disabled = false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>els.status.className = 'status info';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>els.statusText.innerHTML = `&lt;strong&gt;New game!&lt;/strong&gt; I\'m thinking of a number between ${state.min} and ${state.max}.`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>els.attempts.textContent = '0';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>els.metaText.innerHTML = `Attempts: &lt;span id="attempts"&gt;${state.attempts}&lt;/span&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>els.history.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>els.input.focus();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// console.log('Secret is', state.secret); // Uncomment for debugging</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function addHistoryEntry(guess, msg){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const row = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>row.className = 'row';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const pill = document.createElement('span');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>pill.className = 'pill';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>pill.textContent = `#${state.attempts} → ${guess}`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const meta = document.createElement('span');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>meta.className = 'meta';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>meta.textContent = ` ${msg}`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>row.appendChild(pill);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>row.appendChild(meta);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>els.history.prepend(row);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function setStatus(kind, text){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>els.status.className = `status ${kind}`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>els.statusText.innerHTML = text;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>els.metaText.innerHTML = `Attempts: &lt;span id="attempts"&gt;${state.attempts}&lt;/span&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function handleGuess(value){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(state.over) return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const n = Number(value);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(!Number.isInteger(n)){</p>
+<p class="p1"><span class="Apple-converted-space">          </span>setStatus('bad', '&lt;strong&gt;Invalid input.&lt;/strong&gt; Please enter a whole number.');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(n &lt; state.min || n &gt; state.max){</p>
+<p class="p1"><span class="Apple-converted-space">          </span>setStatus('bad', `&lt;strong&gt;Out of range.&lt;/strong&gt; Guess between ${state.min} and ${state.max}.`);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>state.attempts++;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let feedback = '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(n === state.secret){</p>
+<p class="p1"><span class="Apple-converted-space">          </span>state.over = true;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>setStatus('good', `&lt;strong&gt;🎉 Correct!&lt;/strong&gt; ${n} is the secret number. You got it in &lt;strong&gt;${state.attempts}&lt;/strong&gt; ${state.attempts===1?'try':'tries'}.`);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>feedback = '✔️ correct';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>els.input.disabled = true;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>els.guessBtn.disabled = true;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>els.hintBtn.disabled = true;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>addPlayAgain();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else if(n &lt; state.secret){</p>
+<p class="p1"><span class="Apple-converted-space">          </span>setStatus('bad', `&lt;strong&gt;Too low.&lt;/strong&gt; Try a higher number.`);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>feedback = 'too low';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>setStatus('bad', `&lt;strong&gt;Too high.&lt;/strong&gt; Try a lower number.`);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>feedback = 'too high';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Warmer/Colder hint compared to last guess</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(state.lastGuess !== null &amp;&amp; !state.over){</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const prevDiff = Math.abs(state.lastGuess - state.secret);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const currDiff = Math.abs(n - state.secret);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const trend = currDiff &lt; prevDiff ? 'warmer' : (currDiff &gt; prevDiff ? 'colder' : 'no change');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>feedback += ` • ${trend}`;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>els.metaText.innerHTML = `Attempts: &lt;span id="attempts"&gt;${state.attempts}&lt;/span&gt; · Hint: ${trend}`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>state.lastGuess = n;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>addHistoryEntry(n, feedback);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>els.input.select();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function addPlayAgain(){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const btn = document.createElement('button');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>btn.type = 'button';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>btn.className = 'primary';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>btn.textContent = 'Play again';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>btn.style.marginTop = '8px';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>btn.addEventListener('click', () =&gt; newGame(els.difficulty.value));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>els.status.appendChild(btn);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Events</p>
+<p class="p1"><span class="Apple-converted-space">      </span>els.form.addEventListener('submit', (e)=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>handleGuess(els.input.value);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>els.difficulty.addEventListener('change', ()=&gt; newGame(els.difficulty.value));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>els.resetBtn.addEventListener('click', ()=&gt; newGame(els.difficulty.value));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>els.hintBtn.addEventListener('click', ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(state.over){ return; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(state.lastGuess === null){</p>
+<p class="p1"><span class="Apple-converted-space">          </span>setStatus('info', `&lt;strong&gt;No guesses yet.&lt;/strong&gt; Make a guess to get a warmer/colder hint!`);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const diff = Math.abs(state.lastGuess - state.secret);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let hint;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(diff === 0){ hint = 'You already have the right number!'; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>else if(diff &lt;= Math.max(1, Math.floor((state.max - state.min) * 0.02))){ hint = '🔥 Very hot'; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>else if(diff &lt;= Math.floor((state.max - state.min) * 0.05)){ hint = '🌡️ Getting hot'; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>else if(diff &lt;= Math.floor((state.max - state.min) * 0.1)){ hint = '🙂 Warm'; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>else { hint = '🧊 Cold'; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>els.metaText.innerHTML = `Attempts: &lt;span id="attempts"&gt;${state.attempts}&lt;/span&gt; · Hint: ${hint}`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Initialize</p>
+<p class="p1"><span class="Apple-converted-space">      </span>newGame(els.difficulty.value);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>})();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
